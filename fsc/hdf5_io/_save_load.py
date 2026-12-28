@@ -4,6 +4,11 @@ Defines free functions to serialize / deserialize bands-inspect objects to HDF5.
 
 from functools import lru_cache, singledispatch
 
+try:
+    from importlib import metadata as importlib_metadata
+except ImportError:  # pragma: no cover  # Python < 3.8
+    import importlib_metadata
+
 import h5py
 
 from fsc.export import export
@@ -20,9 +25,12 @@ def _get_entrypoint_mapping(group):
     Helper function to get the entry point mapping corresponding to a
     given group name
     """
-    import pkg_resources  # pylint: disable=import-outside-toplevel
-
-    return {ep.name: ep for ep in pkg_resources.iter_entry_points(group=group)}
+    entry_points = importlib_metadata.entry_points()
+    if hasattr(entry_points, "select"):
+        selected = entry_points.select(group=group)
+    else:
+        selected = entry_points.get(group, ())
+    return {ep.name: ep for ep in selected}
 
 
 def _try_loading_parts(*, identifier, entry_point_mapping):

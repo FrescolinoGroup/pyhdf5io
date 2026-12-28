@@ -33,7 +33,13 @@ setup(
     author="C. Frescolino",
     author_email="frescolino@lists.phys.ethz.ch",
     description=DESCRIPTION,
-    install_requires=["numpy>=1.17.5", "decorator", "h5py~=3.0", "fsc.export"],
+    install_requires=[
+        "numpy>=1.17.5",
+        "decorator",
+        "h5py~=3.0",
+        "fsc.export",
+        "importlib-metadata; python_version < '3.8'",
+    ],
     python_requires=">=3.7",
     extras_require={
         "dev": [
